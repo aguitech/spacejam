@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Liz 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #1a0a2e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Floating hearts background */
+    .hearts-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatUp 6s ease-in infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Main content */
+    .main-text {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .liz {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 15vw, 10rem);
+      font-weight: 700;
+      color: #ff4d8d;
+      text-shadow: 
+        0 0 20px rgba(255,77,141,0.8),
+        0 0 40px rgba(255,77,141,0.6),
+        0 0 80px rgba(255,77,141,0.4);
+      animation: heartbeat 1.2s ease-in-out infinite;
+      letter-spacing: 0.05em;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.08); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.05); }
+      60% { transform: scale(1); }
+    }
+
+    .te-amo {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.5rem, 8vw, 6rem);
+      color: #ffb6c1;
+      margin-top: -10px;
+      animation: fadeIn 2s ease-out forwards, shimmer 3s ease-in-out infinite 2s;
+      opacity: 0;
+      letter-spacing: 0.1em;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { text-shadow: 0 0 20px rgba(255,182,193,0.5); }
+      50% { text-shadow: 0 0 40px rgba(255,182,193,0.9), 0 0 60px rgba(255,77,141,0.5); }
+    }
+
+    /* Decorative hearts */
+    .deco-heart {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .deco-heart:nth-child(1) { top: -60px; left: -80px; animation-delay: 0s; }
+    .deco-heart:nth-child(2) { top: -40px; right: -70px; animation-delay: 0.5s; }
+    .deco-heart:nth-child(3) { bottom: -50px; left: -60px; animation-delay: 1s; }
+    .deco-heart:nth-child(4) { bottom: -30px; right: -50px; animation-delay: 1.5s; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 8px; height: 8px;
+      background: #ffb6c1;
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Subtitle */
+    .subtitle {
+      margin-top: 40px;
+      font-size: clamp(0.9rem, 2vw, 1.3rem);
+      color: rgba(255,182,193,0.6);
+      font-style: italic;
+      opacity: 0;
+      animation: fadeIn 2s ease-out 1.5s forwards;
+      letter-spacing: 0.2em;
+    }
+
+    /* Roses */
+    .roses {
+      margin-top: 60px;
+      font-size: 3rem;
+      opacity: 0;
+      animation: fadeIn 2s ease-out 2.5s forwards;
+    }
+
+    /* Falling petals */
+    .petal {
+      position: fixed;
+      width: 15px;
+      height: 15px;
+      background: linear-gradient(135deg, #ff4d8d, #ffb6c1);
+      border-radius: 50% 0 50% 50%;
+      animation: fall 8s linear infinite;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Photo frame */
+    .frame {
+      margin-top: 50px;
+      padding: 15px;
+      background: linear-gradient(135deg, #ff4d8d, #ff8fab);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(255,77,141,0.4);
+      opacity: 0;
+      animation: fadeIn 2s ease-out 3s forwards;
+    }
+
+    .frame-inner {
+      background: #1a0a2e;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .frame-inner p {
+      color: #ffb6c1;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .frame-inner .signature {
+      margin-top: 20px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: #ff4d8d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hearts background -->
+  <div class="hearts-container" id="hearts"></div>
+
+  <!-- Falling petals -->
+  <div id="petals"></div>
+
+  <!-- Main content -->
+  <div class="main-text">
+    <div class="liz">Liz</div>
+    <div class="te-amo">te amo</div>
+    <p class="subtitle">∞ Siempre en mi corazón ∞</p>
+    <div class="roses">🌹 🌹 🌹</div>
+    <div class="frame">
+      <div class="frame-inner">
+        <p>Eres la persona más especial en mi vida.<br>
+        Cada día contigo es un regalo.<br>
+        Te quiero con todo mi corazón. 💕</p>
+        <div class="signature">— Con todo mi amor</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sparkles decoration -->
+  <div style="position:fixed;top:20%;left:10%;">
+    <div class="sparkle" style="animation-delay:0s"></div>
+    <div class="sparkle" style="animation-delay:0.3s"></div>
+    <div class="sparkle" style="animation-delay:0.6s"></div>
+  </div>
+  <div style="position:fixed;top:30%;right:15%;">
+    <div class="sparkle" style="animation-delay:0.2s"></div>
+    <div class="sparkle" style="animation-delay:0.5s"></div>
+    <div class="sparkle" style="animation-delay:0.8s"></div>
+  </div>
+  <div style="position:fixed;bottom:20%;left:20%;">
+    <div class="sparkle" style="animation-delay:0.4s"></div>
+    <div class="sparkle" style="animation-delay:0.7s"></div>
+  </div>
+  <div style="position:fixed;bottom:30%;right:10%;">
+    <div class="sparkle" style="animation-delay:0.1s"></div>
+    <div class="sparkle" style="animation-delay:0.9s"></div>
+  </div>
+
+  <script>
+    // Generate floating hearts
+    const heartsContainer = document.getElementById('hearts');
+    const heartEmojis = ['💕', '💖', '💗', '💓', '❤️', '💘', '💝'];
+
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      heart.style.animationDelay = Math.random() * 6 + 's';
+      heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+      heartsContainer.appendChild(heart);
+    }
+
+    // Generate falling petals
+    const petalsContainer = document.getElementById('petals');
+    for (let i = 0; i < 15; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + '%';
+      petal.style.animationDuration = (Math.random() * 4 + 6) + 's';
+      petal.style.animationDelay = Math.random() * 8 + 's';
+      petal.style.width = (Math.random() * 10 + 10) + 'px';
+      petal.style.height = petal.style.width;
+      petalsContainer.appendChild(petal);
+    }
+
+    // Random sparkle bursts
+    setInterval(() => {
+      const sparkle = document.createElement('div');
+      sparkle.style.cssText = `
+        position: fixed;
+        width: 6px; height: 6px;
+        background: #ffb6c1;
+        border-radius: 50%;
+        top: ${Math.random() * 100}%;
+        left: ${Math.random() * 100}%;
+        pointer-events: none;
+        animation: sparkle 1s ease-out forwards;
+      `;
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 1000);
+    }, 500);
+  </script>
+
+</body>
+</html>
