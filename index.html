@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Jam - Live Your Vision</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --space-black: #0a0a1a;
+      --space-blue: #1a1a4e;
+      --orange: #ff6b35;
+      --purple: #6b2d9e;
+      --cyan: #00d4ff;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--space-black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* STARFIELD ANIMATION */
+    .starfield {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    }
+
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* BASKETBALL COURT LINE ANIMATION */
+    .court-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(to top, rgba(255,107,53,0.15), transparent);
+      border-top: 3px solid rgba(255,107,53,0.3);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(107,45,158,0.3) 0%, transparent 70%);
+      animation: pulse 4s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .space-jam-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 15vw, 12rem);
+      line-height: 0.85;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 60px rgba(0,212,255,0.5), 0 0 120px rgba(107,45,158,0.5);
+      animation: glow 2s infinite alternate;
+    }
+
+    .space-jam-logo .space { color: var(--cyan); }
+    .space-jam-logo .jam { color: var(--orange); }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 60px rgba(0,212,255,0.5), 0 0 120px rgba(107,45,158,0.5); }
+      to { text-shadow: 0 0 80px rgba(0,212,255,0.8), 0 0 160px rgba(107,45,158,0.8), 0 0 200px rgba(255,107,53,0.3); }
+    }
+
+    .tagline {
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      font-weight: 600;
+      margin-top: 20px;
+      letter-spacing: 0.3em;
+      color: var(--white);
+      opacity: 0.9;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      margin-top: 15px;
+      color: rgba(255,255,255,0.6);
+      font-style: italic;
+    }
+
+    /* BASKETBALL GLOBE */
+    .basketball-orb {
+      position: absolute;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: 
+        radial-gradient(circle at 30% 30%, #ff8c42 0%, #ff6b35 30%, #e55a2b 60%, #c44a1f 100%);
+      box-shadow: 
+        0 0 60px rgba(255,107,53,0.4),
+        0 0 120px rgba(255,107,53,0.2),
+        inset -20px -20px 60px rgba(0,0,0,0.3);
+      animation: float 6s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .basketball-orb::before {
+      content: '';
+      position: absolute;
+      width: 100%; height: 100%;
+      background: 
+        linear-gradient(90deg, transparent 48%, rgba(0,0,0,0.4) 50%, transparent 52%),
+        linear-gradient(0deg, transparent 48%, rgba(0,0,0,0.4) 50%, transparent 52%);
+      border-radius: 50%;
+    }
+
+    .basketball-orb::after {
+      content: '';
+      position: absolute;
+      width: 180px; height: 180px;
+      border: 2px solid rgba(0,0,0,0.3);
+      border-radius: 50%;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-20px); }
+    }
+
+    /* TUNE SQUAD BANNER */
+    .tune-squad-banner {
+      background: linear-gradient(135deg, var(--orange), #ff8c42);
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tune-squad-banner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      color: var(--space-black);
+      letter-spacing: 0.05em;
+    }
+
+    .tune-squad-banner p {
+      font-size: 1.2rem;
+      color: rgba(0,0,0,0.7);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* CHARACTERS GRID */
+    .characters-section {
+      padding: 100px 20px;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, var(--space-black) 0%, #0d0d2b 100%);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      text-align: center;
+      margin-bottom: 60px;
+      letter-spacing: 0.1em;
+    }
+
+    .section-title span { color: var(--cyan); }
+
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .character-card {
+      background: linear-gradient(145deg, rgba(26,26,78,0.8), rgba(10,10,26,0.9));
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .character-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--cyan);
+      box-shadow: 0 20px 60px rgba(0,212,255,0.2);
+    }
+
+    .character-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--orange), var(--cyan));
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .character-card:hover::before { transform: scaleX(1); }
+
+    .character-avatar {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .character-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      color: var(--orange);
+    }
+
+    .character-card p {
+      color: rgba(255,255,255,0.7);
+      margin-top: 10px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* SYMBOLS FOR CHARACTERS */
+    .michael { background: linear-gradient(135deg, #ff6b35, #e55a2b); }
+    .bugs { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+    .daffy { background: linear-gradient(135deg, #3498db, #2980b9); }
+    .其它 { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+
+    /* PLOT SECTION */
+    .plot-section {
+      padding: 100px 20px;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, #0d0d2b 0%, var(--space-blue) 100%);
+    }
+
+    .plot-content {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .plot-text {
+      font-size: 1.3rem;
+      line-height: 2;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .plot-text .highlight {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .plot-text .quote {
+      display: block;
+      font-size: 2rem;
+      color: var(--orange);
+      font-style: italic;
+      margin: 30px 0;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    /* QUOTE BANNER */
+    .quote-banner {
+      background: var(--purple);
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .quote-banner::before {
+      content: '"';
+      position: absolute;
+      font-size: 20rem;
+      font-family: 'Bebas Neue', sans-serif;
+      color: rgba(0,0,0,0.1);
+      top: -40px; left: 20px;
+    }
+
+    .quote-banner blockquote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      color: var(--white);
+      letter-spacing: 0.05em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-banner cite {
+      display: block;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      font-style: normal;
+    }
+
+    /* TIMELINE */
+    .timeline-section {
+      padding: 100px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--cyan), var(--orange), var(--purple));
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: flex;
+      justify-content: flex-end;
+      padding-right: calc(50% + 30px);
+      position: relative;
+      margin-bottom: 50px;
+    }
+
+    .timeline-item:nth-child(even) {
+      justify-content: flex-start;
+      padding-right: 0;
+      padding-left: calc(50% + 30px);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      background: var(--cyan);
+      border-radius: 50%;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 20px var(--cyan);
+    }
+
+    .timeline-item:nth-child(2)::before { background: var(--orange); box-shadow: 0 0 20px var(--orange); }
+    .timeline-item:nth-child(3)::before { background: var(--purple); box-shadow: 0 0 20px var(--purple); }
+    .timeline-item:nth-child(4)::before { background: var(--cyan); box-shadow: 0 0 20px var(--cyan); }
+
+    .timeline-content {
+      background: rgba(26,26,78,0.8);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 350px;
+    }
+
+    .timeline-content h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--orange);
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-content p {
+      color: rgba(255,255,255,0.7);
+      margin-top: 10px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--space-black);
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255,107,53,0.3);
+    }
+
+    footer p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+    }
+
+    footer .made-with {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* SCROLL DOWN INDICATOR */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 220px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 30px; height: 50px;
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .scroll-indicator span::before {
+      content: '';
+      position: absolute;
+      width: 6px; height: 6px;
+      background: var(--white);
+      border-radius: 50%;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: scroll-dot 2s infinite;
+    }
+
+    @keyframes scroll-dot {
+      0% { top: 8px; opacity: 1; }
+      100% { top: 30px; opacity: 0; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .timeline::before { left: 20px; }
+      .timeline-item, .timeline-item:nth-child(even) {
+        padding-left: 60px;
+        padding-right: 0;
+        justify-content: flex-start;
+      }
+      .timeline-item::before { left: 20px; }
+      .basketball-orb { width: 150px; height: 150px; }
+      .scroll-indicator { bottom: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Starfield Background -->
+  <div class="starfield">
+    <div class="stars" id="stars"></div>
+  </div>
+  <div class="court-line"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="space-jam-logo">
+        <span class="space">SPACE</span><br>
+        <span class="jam">JAM</span>
+      </div>
+      <p class="tagline">LIVE YOUR VISION</p>
+      <p class="hero-subtitle">A Warner Bros. Production · 1996</p>
+    </div>
+    <div class="scroll-indicator"><span></span></div>
+    <div class="basketball-orb"></div>
+  </section>
+
+  <!-- TUNE SQUAD BANNER -->
+  <section class="tune-squad-banner">
+    <h2>WELCOME TO THE TUNE SQUAD</h2>
+    <p>Bugs Bunny recruited the best basketball player on the planet. They had one chance.</p>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section class="characters-section">
+    <h2 class="section-title">MEET THE <span>SQUAD</span></h2>
+    <div class="characters-grid">
+      <div class="character-card">
+        <div class="character-avatar michael">🏀</div>
+        <h3>MICHAEL JORDAN</h3>
+        <p>The greatest basketball player of all time. Retired, then pulled back into the game to save his friends — and Earth.</p>
+      </div>
+      <div class="character-card">
+        <div class="character-avatar bugs">🐰</div>
+        <h3>BUGS BUNNY</h3>
+        <p>The "Dude" himself. Looney Tunes legend who rounds up the squad when the galaxy is at stake.</p>
+      </div>
+      <div class="character-card">
+        <div class="character-avatar daffy">🦆</div>
+        <h3>DAFFY DUCK</h3>
+        <p>The self-proclaimed "supreme dude." Ego as big as his talent. Shows up when it counts.</p>
+      </div>
+      <div class="character-card">
+        <div class="character-avatar other">🏈</div>
+        <h3>LOLA BUNNY</h3>
+        <p>The secret weapon. Turns out she's got more hops than anyone expected.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLOT -->
+  <section class="plot-section">
+    <div class="plot-content">
+      <h2 class="section-title">THE <span>STORY</span></h2>
+      <p class="plot-text">
+        Alien vin Diesel aliens — known as the <span class="highlight">Nerdlucks</span> — travel to Earth to kidnap basketball players and enslave them on a 
+        <span class="highlight">intergalactic theme park</span> called Moron Mountain. After Bugs Bunny challenges them to a game, 
+        they steal the talents of NBA stars.
+        <span class="quote">"YOU THINK YOU CAN WIN? THESE ARE THE BIGGUMS!"</span>
+        To fight back, Bugs recruits a retired <span class="highlight">Michael Jordan</span> and teaches the Looney Tunes how to play 
+        real basketball. The stakes: <span class="highlight">freedom or slavery</span>.
+      </p>
+    </div>
+  </section>
+
+  <!-- QUOTE BANNER -->
+  <section class="quote-banner">
+    <blockquote>
+      "IF YOU'RE NOT OUT THERE PLAYING YOUR GAME, THEN YOU'RE NOT LIVING YOUR VISION."
+    </blockquote>
+    <cite>— Michael Jordan</cite>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="timeline-section">
+    <h2 class="section-title">THE <span>GAME</span></h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>THE ABDUCTION</h3>
+          <p>The Nerdlucks land on Earth and target NBA players to steal their basketball skills for Moron Mountain.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>BUGS CALLS JORDAN</h3>
+          <p>Bugs challenges the aliens to a game and recruits Michael Jordan out of retirement to coach the Looney Tunes.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>TRAINING ARC</h3>
+          <p>The Tune Squad practices hard, learns teamwork, and prepares to face impossible odds against the Monstars.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>THE FINAL GAME</h3>
+          <p>Down to the wire. One shot left. Jordan delivers the impossible — and the Earth is saved by a basketball.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>A fan tribute to <span class="made-with">Space Jam (1996)</span> · Warner Bros. · Not affiliated with NBA</p>
+  </footer>
+
+  <script>
+    // Generate stars
+    const starsContainer = document.getElementById('stars');
+    const starCount = 200;
+
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 3 + 1;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      starsContainer.appendChild(star);
+    }
+
+    // Parallax scroll effect
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      document.querySelector('.starfield').style.transform = `translateY(${scrolled * 0.3}px)`;
+    });
+  </script>
+
+</body>
+</html>
